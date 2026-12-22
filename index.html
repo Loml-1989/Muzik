@@ -1,15 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muzik - Audio Visualizer</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+            color: #5b3566;
+            background-size: cover;
+            cursor: url("cursor.png") 2 1, auto;
+        }
+
+        input {
+            cursor: url("cursor.png") 2 1, auto;
+        }
+
+        .player {
+            z-index: 1;
+            text-align: center;
+            background: #ffe3f0;
+            padding: 16px 24px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-family: "Comic Sans MS", cursive;
+            color: #e0559a;
+            transition: transform 0.1s;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        #volume {
+            width: 70px;
+        }
+
+        canvas {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .sticker {
+            position: fixed;
+            pointer-events: none;
+        }
+    </style>
 </head>
-<body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+
+<body background="bg.jpg">
+    <img class="sticker" src="7c8b2af0ac168f2f636c0f9d4d0a9d97.png" alt=""
+        style="left:76%; top:42%; width:212px; transform:rotate(50deg);">
+    <img class="sticker" src="0773a8e00c38ebfe5cc0130bae927670.png" alt=""
+        style="left:86%; top:32%; width:108px; transform:rotate(-10deg);">
+    <img class="sticker" src="497af6c67f84a1627bcee5621299bc79.png" alt="" style="left:90%; top:-5%; width:143px;">
+    <img class="sticker" src="688d0c74629aff421cfb2f2c6beee513.png" alt=""
+        style="left:15%; top:37%; width:115px; transform:rotate(10deg);">
+    <img class="sticker" src="dfc2d47feaa80eb0f8651bbdda312e00.png" alt="" style="left:39%; top:22%; width:165px;">
+    <img class="sticker" src="d0807beeab995cb67f0fdb7552da2f0e.png" alt=""
+        style="left:18%; top:26%; width:115px; transform:rotate(-20deg);">
+    <img class="sticker" src="1f77e6918656bcdc88d8a69a4984820a.png" alt="" style="left:54%; top:22%; width:155px;">
+    <img class="sticker" src="8a592a8532f02acb03c46e591a9fc041.png" alt=""
+        style="left:14%; top:48%; width:105px; transform:rotate(-10deg);">
+    <img class="sticker" src="f4582f7c3014046fa7703c6967004d50.png" alt="" style="left:25%; top:57%; width:134px;">
+    <img class="sticker" src="b22be10efc2f51ac4363547e56265c7f.png" alt="" style="left:38%; top:43%; width:372px;">
+
+    <div class="player">
+        <h1>Muzik =^.^=</h1>
+        <div class="controls">
+            <button id="play">play</button>
+            <input type="range" id="seek" value="0">
+            <span id="time">0:00</span>
+            <input type="range" id="volume" max="1" step="0.1" value="1">
+        </div>
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" src="Koruru - Nyan Nyanpasu!.m4a"></audio>
+    </div>
+    <canvas id="canvas" width="800" height="200"></canvas>
 
     <script src="script.js"></script>
 </body>
+
 </html>
